@@ -35,25 +35,25 @@ export function Footer() {
 
   return (
     <footer className='bg-gray-900 text-white'>
-      <div className='container mx-auto px-4 sm:px-6 lg:px-8'>
+      <div className='container mx-auto px-8'>
         
         {/* Main Footer Content */}
-        <div className='py-12 sm:py-16 lg:py-20'>
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-12 lg:gap-16'>
+        <div className='py-20'>
+          <div className='grid grid-cols-1 lg:grid-cols-3 gap-16'>
             
             {/* Brand Section */}
-            <div className='md:col-span-2 lg:col-span-1'>
+            <div className='lg:col-span-1'>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
                 viewport={{ once: true }}
               >
-                <h3 className='text-2xl sm:text-3xl lg:text-4xl font-extralight tracking-[-0.01em] text-white mb-4 sm:mb-6'>
+                <h3 className='text-3xl md:text-4xl font-extralight tracking-[-0.01em] text-white mb-6'>
                   Elena Rodriguez
                 </h3>
-                <div className='w-12 h-px bg-white/30 mb-4 sm:mb-6'></div>
-                <p className='text-sm sm:text-base font-light text-gray-300 leading-relaxed mb-6 sm:mb-8 max-w-sm'>
+                <div className='w-12 h-px bg-white/30 mb-6'></div>
+                <p className='text-base font-light text-gray-300 leading-relaxed mb-8 max-w-sm'>
                   Contemporary photographer exploring the intersection of light, space, and human experience 
                   through fine art and commissioned work.
                 </p>
@@ -66,22 +66,22 @@ export function Footer() {
             </div>
 
             {/* Navigation Links */}
-            <div className='md:col-span-1 lg:col-span-1'>
+            <div className='lg:col-span-1'>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1 }}
                 viewport={{ once: true }}
               >
-                <div className='text-xs font-light tracking-[0.2em] text-gray-500 uppercase mb-6 sm:mb-8'>
+                <div className='text-xs font-light tracking-[0.2em] text-gray-500 uppercase mb-8'>
                   Navigation
                 </div>
-                <nav className='space-y-3 sm:space-y-4'>
+                <nav className='space-y-4'>
                   {footerLinks.map((link, index) => (
                     <motion.a
                       key={link.name}
                       href={link.href}
-                      className='block text-sm sm:text-base font-light text-gray-300 hover:text-white transition-colors duration-300'
+                      className='block text-base font-light text-gray-300 hover:text-white transition-colors duration-300'
                       whileHover={{ x: 4 }}
                       transition={{ duration: 0.2 }}
                     >
@@ -93,17 +93,17 @@ export function Footer() {
             </div>
 
             {/* Social Links */}
-            <div className='md:col-span-1 lg:col-span-1'>
+            <div className='lg:col-span-1'>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <div className='text-xs font-light tracking-[0.2em] text-gray-500 uppercase mb-6 sm:mb-8'>
+                <div className='text-xs font-light tracking-[0.2em] text-gray-500 uppercase mb-8'>
                   Connect
                 </div>
-                <div className='space-y-4 sm:space-y-6'>
+                <div className='space-y-6'>
                   {socialLinks.map((link, index) => (
                     <motion.a
                       key={link.name}
@@ -114,12 +114,12 @@ export function Footer() {
                       whileHover={{ x: 4 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <div className='p-2 bg-gray-800 rounded-full group-hover:bg-gray-700 transition-colors duration-300 flex-shrink-0'>
+                      <div className='p-2 bg-gray-800 rounded-full group-hover:bg-gray-700 transition-colors duration-300'>
                         <link.icon className='w-4 h-4' />
                       </div>
                       <div>
                         <div className='text-sm font-light'>{link.name}</div>
-                        <div className='text-xs font-light text-gray-500 group-hover:text-gray-400 break-all'>
+                        <div className='text-xs font-light text-gray-500 group-hover:text-gray-400'>
                           {link.description}
                         </div>
                       </div>
@@ -137,14 +137,14 @@ export function Footer() {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
-          className='py-6 sm:py-8 border-t border-gray-800'
+          className='py-8 border-t border-gray-800'
         >
-          <div className='flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6'>
+          <div className='flex flex-col md:flex-row items-center justify-between gap-6'>
             <div className='text-sm font-light text-gray-500'>
               © 2025 Elena Rodriguez Photography. All rights reserved.
             </div>
             
-            <div className='flex flex-col sm:flex-row items-center gap-4 sm:gap-8 text-sm font-light text-gray-500'>
+            <div className='flex items-center gap-8 text-sm font-light text-gray-500'>
               <a href='#' className='hover:text-gray-300 transition-colors'>
                 Privacy Policy
               </a>

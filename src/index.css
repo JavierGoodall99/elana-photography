@@ -251,28 +251,9 @@ input:focus, textarea:focus {
 }
 
 /* Responsive typography scaling */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   h1, h2, h3 {
     letter-spacing: -0.01em;
-  }
-  
-  body {
-    font-size: 14px;
-  }
-  
-  .container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  body {
-    font-size: 13px;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    line-height: 1.2;
   }
 }
 
@@ -285,58 +266,5 @@ input:focus, textarea:focus {
   body {
     font-size: 12pt;
     line-height: 1.5;
-  }
-}
-
-/* Enhanced mobile touch targets */
-@media (max-width: 768px) {
-  button, a {
-    min-height: 44px;
-    min-width: 44px;
-  }
-  
-  input, textarea, select {
-    min-height: 44px;
-  }
-}
-
-/* Improved mobile spacing */
-@media (max-width: 640px) {
-  .section-spacing {
-    padding: clamp(2rem, 6vw, 4rem) 0;
-  }
-  
-  .gallery-spacing {
-    padding: clamp(1rem, 4vw, 2rem);
-  }
-}
-
-/* Mobile-first responsive images */
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Prevent horizontal scroll on mobile */
-html, body {
-  overflow-x: hidden;
-}
-
-/* Mobile-optimized animations */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* Better mobile form styling */
-@media (max-width: 640px) {
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  textarea {
-    font-size: 16px; /* Prevents zoom on iOS */
   }
 }
