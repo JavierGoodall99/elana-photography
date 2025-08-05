@@ -106,25 +106,25 @@ export function FeaturedWork() {
   return (
     <>
       <section className='py-32 bg-gray-50'>
-        <div className='container mx-auto px-8'>
+        <div className='container mx-auto px-4 sm:px-6 lg:px-8'>
           {/* Section Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut" }}
             viewport={{ once: true }}
-            className='text-center mb-20'
+            className='text-center mb-12 sm:mb-16 lg:mb-20'
           >
             <div className='text-xs font-light tracking-[0.3em] text-gray-500 uppercase mb-6'>
               Current Exhibition
             </div>
-            <h2 className='text-5xl md:text-6xl lg:text-7xl font-extralight tracking-[-0.02em] leading-[0.9] text-gray-900 mb-8'>
+            <h2 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extralight tracking-[-0.02em] leading-[0.9] text-gray-900 mb-6 sm:mb-8'>
               Featured
               <br />
               <span className='italic font-light'>Works</span>
             </h2>
             <div className='w-16 h-px bg-gray-300 mx-auto mb-8'></div>
-            <p className='text-lg font-light text-gray-600 max-w-2xl mx-auto leading-relaxed'>
+            <p className='text-base sm:text-lg font-light text-gray-600 max-w-2xl mx-auto leading-relaxed px-4'>
               A curated selection from recent exhibitions, each piece representing a unique exploration 
               of light, composition, and narrative through the photographic medium.
             </p>
@@ -132,7 +132,7 @@ export function FeaturedWork() {
 
           {/* Main Exhibition Display */}
           <div className='max-w-7xl mx-auto'>
-            <div className='grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center'>
+            <div className='grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12 lg:gap-16 items-center'>
               
               {/* Image Display */}
               <div className='lg:col-span-3'>
@@ -144,7 +144,7 @@ export function FeaturedWork() {
                   className='relative group cursor-pointer'
                   onClick={() => handleViewDetails(currentExhibition)}
                 >
-                  <div className='aspect-[4/3] overflow-hidden bg-white p-8 shadow-2xl group-hover:shadow-3xl transition-shadow duration-500'>
+                  <div className='aspect-[4/3] overflow-hidden bg-white p-4 sm:p-6 lg:p-8 shadow-2xl group-hover:shadow-3xl transition-shadow duration-500'>
                     <div className='w-full h-full relative overflow-hidden'>
                       <img
                         src={currentExhibition.src}
@@ -166,11 +166,11 @@ export function FeaturedWork() {
                   </div>
                   
                   {/* Museum-style label */}
-                  <div className='absolute -bottom-4 -right-4 bg-white p-4 shadow-lg border border-gray-100'>
+                  <div className='absolute -bottom-2 -right-2 sm:-bottom-4 sm:-right-4 bg-white p-2 sm:p-4 shadow-lg border border-gray-100'>
                     <div className='text-xs font-light text-gray-500 tracking-wider uppercase mb-1'>
                       {currentExhibition.year}
                     </div>
-                    <div className='text-sm font-medium text-gray-900 tracking-wide'>
+                    <div className='text-xs sm:text-sm font-medium text-gray-900 tracking-wide'>
                       {currentExhibition.medium}
                     </div>
                     <div className='text-xs font-light text-gray-500 mt-1'>
@@ -181,7 +181,7 @@ export function FeaturedWork() {
               </div>
 
               {/* Exhibition Details */}
-              <div className='lg:col-span-2 space-y-8'>
+              <div className='lg:col-span-2 space-y-6 sm:space-y-8 px-4 lg:px-0'>
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentIndex}
@@ -195,13 +195,13 @@ export function FeaturedWork() {
                         <div className='text-xs font-light tracking-[0.2em] text-gray-500 uppercase mb-3'>
                           {currentExhibition.subtitle}
                         </div>
-                        <h3 className='text-3xl md:text-4xl font-extralight tracking-[-0.01em] text-gray-900 mb-4'>
+                        <h3 className='text-2xl sm:text-3xl lg:text-4xl font-extralight tracking-[-0.01em] text-gray-900 mb-4'>
                           {currentExhibition.title}
                         </h3>
                         <div className='w-12 h-px bg-gray-300 mb-6'></div>
                       </div>
                       
-                      <p className='text-base font-light text-gray-600 leading-relaxed'>
+                      <p className='text-sm sm:text-base font-light text-gray-600 leading-relaxed'>
                         {currentExhibition.description.split('.')[0]}.
                       </p>
 
@@ -209,7 +209,7 @@ export function FeaturedWork() {
                         <Button
                           variant="outline"
                           onClick={() => handleViewDetails(currentExhibition)}
-                          className='group border-gray-300 hover:border-gray-900 hover:bg-gray-900 transition-all duration-300'
+                          className='w-full sm:w-auto group border-gray-300 hover:border-gray-900 hover:bg-gray-900 transition-all duration-300'
                         >
                           <Eye className='w-4 h-4 mr-2 group-hover:text-white' />
                           <span className='font-light tracking-wide group-hover:text-white'>View Details</span>
@@ -222,29 +222,29 @@ export function FeaturedWork() {
             </div>
 
             {/* Navigation */}
-            <div className='flex items-center justify-between mt-16'>
+            <div className='flex flex-col sm:flex-row items-center justify-between mt-12 sm:mt-16 gap-6 sm:gap-0 px-4 lg:px-0'>
               <Button
                 variant='ghost'
                 size='lg'
                 onClick={prevExhibition}
                 disabled={isTransitioning}
-                className='group flex items-center gap-3 hover:bg-transparent text-gray-600 hover:text-gray-900 transition-colors'
+                className='w-full sm:w-auto group flex items-center gap-3 hover:bg-transparent text-gray-600 hover:text-gray-900 transition-colors'
               >
                 <ChevronLeft className='w-5 h-5 group-hover:-translate-x-1 transition-transform' />
                 <span className='font-light tracking-wide'>Previous</span>
               </Button>
 
               {/* Exhibition Counter */}
-              <div className='flex items-center gap-4'>
+              <div className='flex items-center gap-4 order-first sm:order-none'>
                 <div className='text-sm font-light text-gray-500 tracking-wider'>
                   {String(currentIndex + 1).padStart(2, '0')} / {String(exhibitions.length).padStart(2, '0')}
                 </div>
-                <div className='flex gap-2'>
+                <div className='flex gap-1 sm:gap-2'>
                   {exhibitions.map((_, index) => (
                     <button
                       key={index}
                       onClick={() => setCurrentIndex(index)}
-                      className={`w-8 h-px transition-all duration-300 ${
+                      className={`w-6 sm:w-8 h-px transition-all duration-300 ${
                         index === currentIndex 
                           ? 'bg-gray-900' 
                           : 'bg-gray-300 hover:bg-gray-500'
@@ -260,7 +260,7 @@ export function FeaturedWork() {
                 size='lg'
                 onClick={nextExhibition}
                 disabled={isTransitioning}
-                className='group flex items-center gap-3 hover:bg-transparent text-gray-600 hover:text-gray-900 transition-colors'
+                className='w-full sm:w-auto group flex items-center gap-3 hover:bg-transparent text-gray-600 hover:text-gray-900 transition-colors'
               >
                 <span className='font-light tracking-wide'>Next</span>
                 <ChevronRight className='w-5 h-5 group-hover:translate-x-1 transition-transform' />
